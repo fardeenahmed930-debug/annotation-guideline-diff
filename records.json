@@ -1,0 +1,17 @@
+[
+  {
+    "id": "r01",
+    "rule_id": "positive",
+    "text": "Everything worked very well!"
+  },
+  {
+    "id": "r02",
+    "rule_id": "neutral",
+    "text": "The package arrived on Tuesday."
+  },
+  {
+    "id": "r03",
+    "rule_id": "negative",
+    "text": "My issue is still open."
+  }
+]

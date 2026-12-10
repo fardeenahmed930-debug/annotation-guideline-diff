@@ -1,0 +1,17 @@
+{
+  "version": "v2",
+  "rules": {
+    "satisfied": {
+      "criteria": "Expresses moderate approval."
+    },
+    "enthusiastic": {
+      "criteria": "Expresses strong or emphatic approval."
+    },
+    "negative": {
+      "criteria": "Expresses dissatisfaction or reports an unresolved issue."
+    },
+    "neutral": {
+      "criteria": "No opinion is expressed."
+    }
+  }
+}

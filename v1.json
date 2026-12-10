@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "rules": {
+    "positive": {
+      "criteria": "Expresses approval."
+    },
+    "negative": {
+      "criteria": "Expresses dissatisfaction."
+    },
+    "neutral": {
+      "criteria": "No opinion is expressed."
+    }
+  }
+}
