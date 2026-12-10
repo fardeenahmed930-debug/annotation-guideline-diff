@@ -39,6 +39,16 @@ class ReviewTests(unittest.TestCase):
             self.assertEqual(initial, [path.read_bytes() for path in copies])
             self.assertEqual(set(Path(directory).iterdir()), set(copies))
 
+    def test_csv_contains_only_review_rows(self):
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            self.assertEqual(main([*map(str, INPUTS), "--csv"]), 0)
+        self.assertEqual(output.getvalue().splitlines(), [
+            "record_id,rule_id,reason",
+            "r01,positive,rule_removed",
+            "r03,negative,rule_changed",
+        ])
+
     def test_retry_creates_no_duplicate_rows(self):
         with tempfile.TemporaryDirectory() as directory:
             db = Path(directory) / "queue.sqlite"

@@ -1,5 +1,6 @@
 """Plan annotation re-review from versioned labeling rules."""
 import argparse
+import csv
 import hashlib
 import json
 import sqlite3
@@ -111,7 +112,9 @@ def main(argv=None):
     parser.add_argument("before")
     parser.add_argument("after")
     parser.add_argument("records")
-    parser.add_argument("--apply", metavar="DATABASE", help="write the plan and queue to SQLite")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--apply", metavar="DATABASE", help="write the plan and queue to SQLite")
+    mode.add_argument("--csv", action="store_true", help="print the review queue as CSV")
     args = parser.parse_args(argv)
     try:
         plan = plan_review(*(load_json(path) for path in (args.before, args.after, args.records)))
@@ -122,8 +125,13 @@ def main(argv=None):
             plan["queued_this_run"] = enqueue(target, plan)
     except (OSError, ValueError, sqlite3.Error) as error:
         parser.exit(2, f"error: {error}\n")
-    json.dump(plan, sys.stdout, indent=2, ensure_ascii=False)
-    print()
+    if args.csv:
+        writer = csv.writer(sys.stdout, lineterminator="\r\n")
+        writer.writerow(("record_id", "rule_id", "reason"))
+        writer.writerows((item["id"], item["rule_id"], item["reason"]) for item in plan["review"])
+    else:
+        json.dump(plan, sys.stdout, indent=2, ensure_ascii=False)
+        print()
     return 0
 
 

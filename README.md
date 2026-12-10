@@ -31,3 +31,30 @@ SQLite gives a local queue one transaction for the plan and all its tasks. The u
 ```bash
 python -m unittest -v
 ```
+
+## Install and export
+
+From a checkout, run:
+
+```bash
+python -m pip install .
+guideline-diff v1.json v2.json records.json
+guideline-diff v1.json v2.json records.json --csv > review.csv
+```
+
+CSV exports `record_id`, `rule_id`, and `reason`. Export is a dry run. Use a separate `--apply` invocation to persist the plan. If datasets come from untrusted sources, import the CSV columns as text in spreadsheet software.
+
+Exit code 0 means the command completed, including when it finds records to review. Exit code 2 means invalid arguments, invalid input, or an I/O or database failure. For example, changing a sample record's `rule_id` to `unknown` produces an unknown source rule error and exits with code 2.
+
+## Benchmark
+
+```bash
+python benchmark.py --sizes 10000 100000 --repetitions 3
+```
+
+Measured on a Linux x86-64 hosted runner with Python 3.12.16. Time is the median of three untraced runs. Peak Python allocations are the maximum across three separate traced runs. Memory figures exclude the prepared inputs, interpreter baseline, and native SQLite memory. Planning excludes JSON file reads. The write phase uses a fresh database on each run.
+
+| Records | Review rows | Plan time | Plan memory | SQLite write time | Write memory |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 10,000 | 6,667 | 12.5 ms | 2.55 MiB | 17.5 ms | 0.43 MiB |
+| 100,000 | 66,667 | 120.7 ms | 24.55 MiB | 179.2 ms | 4.98 MiB |
