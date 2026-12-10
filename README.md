@@ -2,6 +2,8 @@
 
 A local Python CLI that compares versioned labeling rules and builds an auditable queue of records that need another human review.
 
+[Watch the 90-second walkthrough](annotation-guideline-demo.mp4) to see why two records are flagged and how retries avoid duplicate tasks.
+
 ## Run the demo
 
 Requires Python 3.10 or later. Uses the standard library.
